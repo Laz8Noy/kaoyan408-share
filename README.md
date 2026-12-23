@@ -6,11 +6,24 @@
 
 资料由 AI 辅助整理，来源包括高校官网、研招网及第三方公开资料，尚未逐条完成官方核验。历史数据主要围绕 **085410 · 22408** 收集，其他专业和科目组合覆盖不均。报考前请按招生年份、学院、专业和学习方式核对当年官方文件。
 
+## 四科考点推演
+
+首页可以切换 **11 组情境**，逐步查看图解和算式，再做 **12 道原创练习**。点“复制这一步”可以把某个步骤分享给同学。答题情况只保留在当前页面，刷新后清空。以下为复习选题，未对命题频率作统计。
+
+| 科目 | 打开互动例题 | 对比观察 | 竖版字幕短片 |
+|---|---|---|---|
+| 数据结构 | [Kruskal 最小生成树](https://laz8noy.github.io/kaoyan408-share/#kruskal) | 调换两条等权边，树和总成本各有什么变化？ | [55 秒](https://laz8noy.github.io/kaoyan408-share/lessons/kruskal.mp4) |
+| 计算机组成原理 | [补码加法与溢出](https://laz8noy.github.io/kaoyan408-share/#flags) | 同样的八位结果，何时看 CF，何时看 OF？ | [60 秒](https://laz8noy.github.io/kaoyan408-share/lessons/flags.mp4) |
+| 操作系统 | [CLOCK 页面置换](https://laz8noy.github.io/kaoyan408-share/#clock) | 只改初始引用位，为什么缺页次数变了？ | [84 秒](https://laz8noy.github.io/kaoyan408-share/lessons/clock.mp4) |
+| 计算机网络 | [IPv4 分片](https://laz8noy.github.io/kaoyan408-share/#ipv4) | MTU 减首部后不能被 8 整除，余量怎么用？ | [53 秒](https://laz8noy.github.io/kaoyan408-share/lessons/ipv4.mp4) |
+
+短片为无声 MP4，每科取第一组情境，点击下载时才加载。离线推演只需将根目录的 `index.html` 和 [lessons](lessons/) 文件夹放在一起。各科依据和复算方法见[图解说明](lessons/README.md)。
+
 ## 查院校与择校
 
 | 想做什么 | 入口 | 使用说明 |
 |---|---|---|
-| 按学校、专业或招生单位代码搜索 | [院校索引](https://laz8noy.github.io/kaoyan408-share/06-院校数据库/索引.html) | 在线首页默认入口，可继续跳到数据浏览器或院校专档 |
+| 按学校、专业或招生单位代码搜索 | [院校索引](https://laz8noy.github.io/kaoyan408-share/06-院校数据库/索引.html) | 也可从首页的“院校资料”进入，再跳到数据浏览器或院校专档 |
 | 查看分数、计划、科目和来源 | [院校数据浏览器](https://laz8noy.github.io/kaoyan408-share/06-院校数据库/院校数据浏览器.html) | 各字段的年份与统计范围可能不同，注意来源和备注 |
 | 对比学校、参考冲稳保分档 | [择校专题](https://laz8noy.github.io/kaoyan408-share/04-终极版择校/全国408_085410双非热度版_终极版_20260826.html) · [独立推荐器](https://laz8noy.github.io/kaoyan408-share/08-推荐器网页/kaoyan-recommender-full.html) | 以历史 085410 资料为主，分档仅供初步筛选 |
 | 深入了解目标校与导师 | [院校专档](05-院校专档/README.md) · [导师信息](01-导师与规划/085410_22408_导师信息_20260820.md) | 专档与导师资料保留整理时点，需再次核对 |
@@ -24,7 +37,7 @@
 
 | 工具 | 内容 |
 |---|---|
-| [排序算法演示](https://laz8noy.github.io/kaoyan408-share/11-408专业课交互课件/排序算法可视化.html) | 排序动画、代码与练习 |
+| [排序算法演示](https://laz8noy.github.io/kaoyan408-share/11-408专业课交互课件/排序算法可视化.html) | 用同一组数切换 11 种排序，拖动回放、对照伪代码与练习 |
 | [408 观测站](https://laz8noy.github.io/kaoyan408-share/11-408专业课交互课件/408观测站/index.html) | 四科知识点的参数调整与逐步演示 |
 | [408 名词罗盘](https://laz8noy.github.io/kaoyan408-share/12-408名词罗盘/index.html) | 术语检索、释义与思维导图 |
 | [408 交互实验室](https://laz8noy.github.io/kaoyan408-share/13-408交互实验室/index.html) | 覆盖四科的交互实验 |

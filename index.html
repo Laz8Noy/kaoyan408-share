@@ -1,40 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>考研 408 公开资料库</title>
-<meta http-equiv="refresh" content="2; url=06-%E9%99%A2%E6%A0%A1%E6%95%B0%E6%8D%AE%E5%BA%93/%E7%B4%A2%E5%BC%95.html">
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
-       background:#0f172a;color:#e2e8f0}
-  .card{max-width:520px;padding:48px 40px;text-align:center;line-height:1.8}
-  h1{font-size:22px;margin:0 0 12px}
-  p{font-size:14px;color:#94a3b8;margin:8px 0}
-  a.btn{display:inline-block;margin:10px 6px 0;padding:12px 28px;border-radius:999px;
-        background:#2563eb;color:#fff;text-decoration:none;font-size:15px}
-  a.btn:hover{background:#1d4ed8}
-  a.btn.alt{background:#334155}
-  a.btn.alt:hover{background:#475569}
-  .spin{display:inline-block;width:14px;height:14px;border:2px solid #475569;
-        border-top-color:#60a5fa;border-radius:50%;animation:r 1s linear infinite;
-        vertical-align:-2px;margin-right:8px}
-  @keyframes r{to{transform:rotate(360deg)}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f3">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="考研 408 四科互动图解与原创练习。逐步推演 Kruskal 最小生成树、补码溢出、CLOCK 页面置换与 IPv4 分片，查阅复习工具及院校资料。">
+  <title>考研 408 公开资料库 · 四科考点推演</title>
+  <link rel="icon" href="lessons/book.svg">
+  <link rel="stylesheet" href="lessons/site.css">
+  <script>window.lessons = {};</script>
+  <script defer src="lessons/kruskal.js"></script>
+  <script defer src="lessons/flags.js"></script>
+  <script defer src="lessons/clock.js"></script>
+  <script defer src="lessons/ipv4.js"></script>
+  <script defer src="lessons/player.js"></script>
 </head>
 <body>
-<div class="card">
-  <h1>考研 408 公开资料库</h1>
-  <p><span class="spin"></span>正在进入 408 院校索引（按院校 / 专业 / 招生单位代码 / 学院搜索，规模与口径以页内标注为准）…</p>
-  <a class="btn" href="06-%E9%99%A2%E6%A0%A1%E6%95%B0%E6%8D%AE%E5%BA%93/%E7%B4%A2%E5%BC%95.html">🔍 搜索院校 / 专业</a>
-  <a class="btn alt" href="06-%E9%99%A2%E6%A0%A1%E6%95%B0%E6%8D%AE%E5%BA%93/%E9%99%A2%E6%A0%A1%E6%95%B0%E6%8D%AE%E6%B5%8F%E8%A7%88%E5%99%A8.html">📚 院校数据浏览器</a>
-  <a class="btn alt" href="04-%E7%BB%88%E6%9E%81%E7%89%88%E6%8B%A9%E6%A0%A1/%E5%85%A8%E5%9B%BD408_085410%E5%8F%8C%E9%9D%9E%E7%83%AD%E5%BA%A6%E7%89%88_%E7%BB%88%E6%9E%81%E7%89%88_20260826.html">🎯 408 择校专题（085410 主线）</a>
-  <a class="btn alt" href="08-%E6%8E%A8%E8%8D%90%E5%99%A8%E7%BD%91%E9%A1%B5/kaoyan-recommender-full.html">🧮 智能择校推荐器</a>
-  <a class="btn alt" href="11-408%E4%B8%93%E4%B8%9A%E8%AF%BE%E4%BA%A4%E4%BA%92%E8%AF%BE%E4%BB%B6/408%E8%A7%82%E6%B5%8B%E7%AB%99/index.html">🔬 408 观测站（14 个交互实验）</a>
-  <a class="btn alt" href="12-408%E5%90%8D%E8%AF%8D%E7%BD%97%E7%9B%98/index.html">🧭 408 名词罗盘</a>
-  <a class="btn alt" href="13-408%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4/index.html">🧪 408 交互实验室（37 个交互实验）</a>
-  <p>如果浏览器没有自动跳转，请点击上方按钮。</p>
-</div>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="defs">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+      <symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8Z"/></symbol>
+      <symbol id="stop" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-3-3 3-3a4.95 4.95 0 1 1 7 7l-4 4m-4 2-3 3a4.95 4.95 0 1 1-7-7l4-4"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="tree" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="6" rx="1.5"/><rect x="2" y="16" width="6" height="6" rx="1.5"/><rect x="16" y="16" width="6" height="6" rx="1.5"/><path d="M12 8v4m-7 4v-4h14v4"/></symbol>
+      <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></symbol>
+      <symbol id="os" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 22h8m-4-4v4M6 8l3 3-3 3m6 0h5"/></symbol>
+      <symbol id="net" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20m-10 10C6 17 6 7 12 2c6 5 6 15 0 20Z"/></symbol>
+      <symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7l-4-4L4 16l-1 5Zm11-15 4 4M13 21h8"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+    </defs>
+  </svg>
+  <a class="skip" href="#demo">跳到推演</a>
+  <header>
+    <div class="wrap top">
+      <a href="index.html" class="brand"><img src="lessons/book.svg" width="38" height="38" alt="">408 Share<span>考研公开资料库</span></a>
+      <nav aria-label="站内入口">
+        <a href="#tools">复习工具</a>
+        <a href="#schools">院校资料</a>
+        <a class="github" href="https://github.com/Laz8Noy/kaoyan408-share" aria-label="查看 GitHub 仓库"><span>GitHub</span><svg class="icon"><use href="#arrow"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>开启 JavaScript 即可播放逐步动画。下方的复习工具和院校资料可直接打开。</noscript>
+    <div id="classroom" hidden>
+      <div class="heading">
+        <div><h1 id="topic"></h1><p id="question"></p></div>
+        <nav class="subjects" aria-label="选择学科">
+          <a href="#kruskal" data-subject="kruskal"><svg class="icon"><use href="#tree"/></svg>数据结构</a>
+          <a href="#flags" data-subject="flags" aria-label="计算机组成原理"><svg class="icon"><use href="#cpu"/></svg>组成原理</a>
+          <a href="#clock" data-subject="clock"><svg class="icon"><use href="#os"/></svg>操作系统</a>
+          <a href="#ipv4" data-subject="ipv4" aria-label="计算机网络"><svg class="icon"><use href="#net"/></svg>计算机网络</a>
+        </nav>
+      </div>
+
+      <section class="desk" id="demo" aria-label="例题与分步动画">
+        <div class="viewer">
+          <div class="bar">
+            <label class="switcher"><select id="scenario" aria-label="切换例题情境"></select><svg class="icon"><use href="#down"/></svg></label>
+            <div class="actions">
+              <button id="copy" aria-label="复制当前步骤的链接" title="复制当前步骤的链接"><svg class="icon"><use href="#link"/></svg><span>复制这一步</span></button>
+              <button id="expand" aria-label="放大图解" title="放大图解"><svg class="icon"><use href="#zoom"/></svg></button>
+            </div>
+          </div>
+          <div id="notice" role="status" hidden></div>
+          <div class="art"><svg id="drawing" viewBox="0 0 560 310" role="img"></svg></div>
+          <div class="transport">
+            <button id="toggle" aria-label="播放"><svg class="icon"><use href="#play"/></svg></button>
+            <button id="back" title="上一步（左方向键）" aria-label="上一步"><svg class="icon"><use href="#prev"/></svg></button>
+            <button id="forward" title="下一步（右方向键）" aria-label="下一步"><svg class="icon"><use href="#next"/></svg></button>
+            <input type="range" min="1" step="1" value="1" id="timeline" aria-label="选择步骤">
+            <output for="timeline" id="count"></output>
+            <select id="speed" aria-label="播放速度">
+              <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+            </select>
+          </div>
+        </div>
+        <div class="explain">
+          <div class="prompt"><strong>例题</strong><span id="given"></span></div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 class="step"><span id="number"></span><span id="headline"></span></h2>
+            <p id="story"></p>
+            <p id="formula"></p>
+          </div>
+          <a class="to-quiz" href="#quiz">做三道随堂练习<svg class="icon"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+      <div class="below">
+        <div class="credits"><span>原创例题，供复习参考</span><a id="clip" download><svg class="icon"><use href="#download"/></svg>下载情境 1 讲解短片</a></div>
+        <span class="keys"><kbd>空格</kbd> 播放或暂停 <kbd>←</kbd> <kbd>→</kbd> 单步 <kbd>R</kbd> 重置</span>
+      </div>
+      <div class="reading">
+        <section id="notes" aria-labelledby="notes-title">
+          <h2 id="notes-title"><svg class="icon"><use href="#book"/></svg>解题笔记</h2>
+          <p id="intro"></p><dl id="rules"></dl>
+          <a id="source" rel="noreferrer"></a>
+        </section>
+        <section id="quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title"><svg class="icon"><use href="#pen"/></svg>随堂练习<span id="score"></span></h2>
+          <div id="exercise"></div>
+        </section>
+      </div>
+    </div>
+    <div class="library">
+      <section id="tools">
+        <h2>复习工具</h2>
+        <a href="11-408专业课交互课件/排序算法可视化.html">排序算法演示<span>跟踪比较和交换</span></a>
+        <a href="11-408专业课交互课件/408观测站/index.html">408 观测站<span>动手改参数，逐步看结果</span></a>
+        <a href="12-408名词罗盘/index.html">408 名词罗盘<span>查术语与思维导图</span></a>
+        <a href="13-408交互实验室/index.html">408 交互实验室<span>探索更多四科实验</span></a>
+      </section>
+      <section id="schools">
+        <h2>院校资料</h2>
+        <a href="06-院校数据库/索引.html">院校索引<span>按学校、专业或代码查询</span></a>
+        <a href="06-院校数据库/院校数据浏览器.html">院校数据浏览器<span>查往年分数、计划与科目</span></a>
+        <a href="04-终极版择校/全国408_085410双非热度版_终极版_20260826.html">408 择校专题<span>对比 085410 院校资料</span></a>
+        <a href="08-推荐器网页/kaoyan-recommender-full.html">择校推荐器<span>按历史数据试算</span></a>
+      </section>
+    </div>
+    <p class="caution">报考信息请以当年招生单位发布的正式文件为准。</p>
+  </main>
+  <footer class="wrap"><span>408 Share · 考研公开资料库</span><a href="https://github.com/Laz8Noy/kaoyan408-share/issues">反馈纠错</a><a href="#top">回到顶部</a></footer>
+  <dialog id="large" aria-label="放大图解">
+    <form method="dialog"><strong id="big-title"></strong><button>关闭</button></form>
+    <svg id="big-art" viewBox="0 0 560 310" role="img"></svg>
+    <div class="big-controls"><button id="big-back">上一步</button><span id="big-count"></span><button id="big-next">下一步</button></div>
+  </dialog>
 </body>
 </html>

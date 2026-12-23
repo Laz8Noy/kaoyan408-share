@@ -233,7 +233,6 @@ canvas {
 .exam-box {
   background: #fefce8;
   border: 1px solid #fef08a;
-  border-left: 4px solid #eab308;
   border-radius: 8px;
   padding: 12px;
   margin-top: 12px;
@@ -244,6 +243,7 @@ canvas {
 
 .table-wrapper {
   overflow-x: auto;
+  padding: 6px;
   border: 1px solid var(--border-color);
   border-radius: 8px;
 }
@@ -269,7 +269,7 @@ table.matrix tr:hover { background: #f1f5f9; }
   display: inline-block;
   padding: 2px 6px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
 .badge-green { background: #dcfce7; color: #15803d; }
@@ -283,7 +283,7 @@ table.matrix tr:hover { background: #f1f5f9; }
   padding: 12px;
   margin-bottom: 10px;
 }
-.quiz-card h4 { font-size: 13px; color: #0f172a; margin-bottom: 4px; }
+.quiz-card h3 { font-size: 15px; color: #0f172a; margin-bottom: 4px; }
 .quiz-card p { font-size: 12px; color: var(--text-muted); }
 .quiz-ans {
   margin-top: 8px;
@@ -295,36 +295,79 @@ table.matrix tr:hover { background: #f1f5f9; }
   display: none;
 }
 
+
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+::selection { background: #bfdbfe; color: #0f172a; }
+.header-title a { font-size: 13px; color: var(--primary-hover); text-underline-offset: 3px; }
+.header-title h1 { margin: 5px 0; }
+.header-card,.panel { box-shadow: none; }
+.btn { min-height: 40px; justify-content: center; white-space: nowrap; }
+.controls-row select { flex: 1; min-width: 0; max-width: 100%; height: 40px; }
+.range-group { color: #475569; font-size: 13px; flex: 1; white-space: nowrap; }
+.range-group input { height: 32px; width: 100%; min-width: 54px; }
+.range-group output { min-width: 2ch; color: #1e40af; font-weight: 600; }
+.custom { display: flex; gap: 8px; flex: 2; min-width: 275px; }
+.custom input { min-width: 0; flex: 1; }
+#error { font-size: 13px; color: #b91c1c; }
+#error:not(:empty) { margin: 8px 0; }
+.stats-bar, .range-group, #variables, .step-banner { font-variant-numeric: tabular-nums; }
+.stats-bar { justify-content: space-between; gap: 8px; }
+.stats-item b { color: #1e40af; }
+.legend-bar { font-size: 12px; color: #475569; }
+.timeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.timeline input { flex: 1; min-width: 110px; accent-color: #2563eb; cursor: pointer; height: 32px; }
+#variables { font-size: 13px; color: #475569; margin-top: 10px; min-height: 20px; overflow-wrap: anywhere; }
+.step-banner { font-size: 15px; margin-top: 6px; background: #eff6ff; color: #1e3a8a; }
+.code-panel { scrollbar-color: #64748b #1e1e2e; }
+#code-display { width: max-content; min-width: 100%; }
+#code-display span { display: block; padding: 0 8px; }
+#code-display .current { color: #fef08a; background: #534528; }
+#code-display em { display: inline-block; width: 3ch; font-style: normal; color: #abb5ca; }
+table.matrix { min-width: 820px; }
+.tab-btn { padding: 10px 8px; }
 @media (max-width: 640px) {
   body { padding: 8px; }
-  .header-card { padding: 12px; }
-  .controls-row { gap: 6px; }
-  .btn { padding: 6px 10px; font-size: 12px; }
-  canvas { height: 180px; }
+  .container { gap: 10px; }
+  .header-card, .visualizer-card, .panel { padding: 12px; }
+  .header-card { position: relative; }
+  #btn-sound { position: absolute; top: 4px; right: 8px; border: none; background: none; color: #1d4ed8; }
+  .header-title h1 { font-size: 18px; margin-top: 10px; }
+  .header-title p { display: none; }
+  .controls-row { gap: 8px; }
+  .controls-row select { flex-basis: 100%; font-size: 15px; }
+  #preset-select { flex-basis: calc(100% - 100px); }
+  .custom { flex-basis: 100%; min-width: 0; }
+  .custom input { font-size: 16px; }
+  .range-group, .stats-bar { font-size: 12px; gap: 4px; }
+  .range-group { min-width: 125px; }
+  .btn { padding: 6px 10px; font-size: 13px; min-height: 42px; }
+  .timeline { gap: 6px; }
+  .timeline input { flex-basis: 100%; order: 5; }
+  .timeline button { flex: 1; padding: 6px; }
+  .legend-bar { gap: 5px 10px; }
+  .tab-nav { gap: 0; }
+  .tab-btn { flex: 1; padding: 10px 2px; }
+  #tab-detail > div:first-child { flex-wrap: wrap; }
+  canvas { height: 190px; }
+  .step-banner { min-height: 60px; font-size: 14px; }
 }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- Header -->
-  <div style="background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:12px;text-align:center;">
-💡 本页面含交互动画，<b>请用 Safari/Chrome 浏览器打开</b>（不要用空格键快速预览，Quick Look 不支持交互）
-</div>
-<div class="header-card">
+  <div class="header-card">
     <div class="header-title">
-      <h1>408 数据结构 - 排序算法全能交互与考点解析</h1>
-      <p>完全本地运行 | 算法动画模拟 | C语言标准实现 | 408历年高频考查总结</p>
+      <a href="../index.html">返回资料库</a>
+      <h1>408 数据结构 · 排序算法演示</h1>
+      <p>用同一组数切换算法，比较每一趟的结果。所有运算都在本地完成。</p>
     </div>
-    <div style="display:flex; gap:8px; align-items:center;">
-      <button id="btn-sound" class="btn" title="点击开关排序音效">🔊 音效: 开</button>
-    </div>
+    <button id="btn-sound" class="btn" aria-pressed="false">开启音效</button>
   </div>
 
-  <!-- Interactive Controls -->
   <div class="panel">
     <div class="controls-row">
-      <select id="algo-select">
+      <select id="algo-select" aria-label="排序算法">
         <optgroup label="交换类排序">
           <option value="bubble" selected>冒泡排序 (Bubble Sort)</option>
           <option value="cocktail">双向冒泡/鸡尾酒排序 (Cocktail Sort)</option>
@@ -346,39 +389,29 @@ table.matrix tr:hover { background: #f1f5f9; }
         </optgroup>
       </select>
 
-      <button id="btn-play" class="btn btn-primary">▶ 播放</button>
-      <button id="btn-prev" class="btn">◀ 上一步</button>
-      <button id="btn-next" class="btn">下一步 ▶</button>
-      <button id="btn-reset" class="btn">↺ 重置</button>
-      
-      <select id="preset-select">
+      <select id="preset-select" aria-label="数组类型">
         <option value="random">数组形态: 随机无序</option>
         <option value="nearly">数组形态: 部分有序</option>
         <option value="reversed">数组形态: 完全逆序</option>
         <option value="duplicates">数组形态: 大量重复</option>
         <option value="408exam">408经典例题数据</option>
+        <option value="custom" disabled>自定义数组</option>
       </select>
+      <button id="btn-sample" class="btn">换一组</button>
     </div>
-
-    <div class="controls-row" style="margin-bottom: 6px;">
-      <div class="range-group">
-        <span>演示速度</span>
-        <input type="range" id="speed" min="1" max="10" value="6" style="width: 80px;">
-      </div>
-      <div class="range-group">
-        <span>数据量</span>
-        <input type="range" id="count" min="6" max="24" value="12" style="width: 80px;">
-      </div>
-      <div style="flex:1; min-width: 200px; display:flex; gap:6px;">
-        <input type="text" id="custom-input" placeholder="自定义数组: 例 49,38,65,97,76,13" style="width:100%;">
+    <div class="controls-row">
+      <label class="range-group">速度<input type="range" id="speed" min="1" max="10" value="5"><output id="speed-val"></output></label>
+      <label class="range-group">个数<input type="range" id="count" min="2" max="30" value="8"><output id="count-val"></output></label>
+      <div class="custom">
+        <input type="text" id="custom-input" aria-label="自定义数组，输入 2 到 30 个 0 至 9999 的整数" placeholder="输入数组，如 49,38,65,13" autocomplete="off">
         <button id="btn-apply-custom" class="btn">应用</button>
       </div>
     </div>
-
+    <p id="error" role="alert"></p>
     <div class="stats-bar">
-      <div class="stats-item">比较次数: <b id="cmp-count" style="color: var(--accent-compare);">0</b></div>
-      <div class="stats-item">移动/交换: <b id="swap-count" style="color: var(--accent-swap);">0</b></div>
-      <div class="stats-item">当前步骤: <b id="step-count" style="color: var(--primary-color);">0/0</b></div>
+      <div class="stats-item">比较 <b id="cmp-count">0</b></div>
+      <div class="stats-item">交换或写回 <b id="swap-count">0</b></div>
+      <div class="stats-item">步骤 <b id="step-count">0/0</b></div>
     </div>
   </div>
 
@@ -386,35 +419,44 @@ table.matrix tr:hover { background: #f1f5f9; }
   <div class="visualizer-card">
     <div class="legend-bar">
       <div class="legend-item"><div class="legend-dot" style="background:#93c5fd;"></div>未排序</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--accent-compare);"></div>比较中</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent-compare);"></div>当前关注</div>
       <div class="legend-item"><div class="legend-dot" style="background:var(--accent-swap);"></div>交换/移动</div>
       <div class="legend-item"><div class="legend-dot" style="background:var(--accent-pivot);"></div>枢轴/基准</div>
-      <div class="legend-item"><div class="legend-dot" style="background:var(--accent-sorted);"></div>已就位/有序</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent-sorted);"></div>已就位或局部有序</div>
       <div class="legend-item"><div class="legend-dot" style="background:var(--accent-sub);"></div>子区间/组</div>
     </div>
 
-    <canvas id="canvas"></canvas>
-    <div id="step-msg" class="step-banner">准备就绪，点击「播放」或「下一步」开始模拟...</div>
+    <canvas id="canvas" role="img" aria-label="数组柱状图"></canvas>
+    <div id="variables"></div>
+    <div id="step-msg" class="step-banner" role="status"></div>
+    <div class="timeline">
+      <button id="btn-play" class="btn btn-primary">播放</button>
+      <button id="btn-prev" class="btn">上一步</button>
+      <button id="btn-next" class="btn">下一步</button>
+      <input type="range" id="seek" min="0" value="0" aria-label="拖动跳转步骤">
+      <button id="btn-reset" class="btn">重置</button>
+    </div>
+    <p style="font-size:12px;color:#475569">拖动进度条可回看任意一步。比较只统计排序中的关键字比较，每次交换或写回原数组各记一次。</p>
   </div>
 
   <!-- Code Highlighting Panel -->
   <div class="code-panel">
-    <div class="code-title">📝 C/408 标准伪代码同步追踪</div>
+    <div class="code-title">C 风格伪代码 · 当前行随演示高亮</div>
     <pre id="code-display"></pre>
   </div>
 
   <!-- Info & Exam Analysis Tabs -->
   <div class="panel">
     <div class="tab-nav">
-      <button class="tab-btn active" onclick="switchTab('tab-detail', event)">💡 算法解析与考点</button>
-      <button class="tab-btn" onclick="switchTab('tab-matrix', event)">📊 408 排序算法对比大表</button>
-      <button class="tab-btn" onclick="switchTab('tab-quiz', event)">🎯 高频考题刷题卡</button>
+      <button class="tab-btn active" onclick="switchTab('tab-detail', event)">算法解析</button>
+      <button class="tab-btn" onclick="switchTab('tab-matrix', event)">复杂度对比</button>
+      <button class="tab-btn" onclick="switchTab('tab-quiz', event)">考点自测</button>
     </div>
 
     <!-- Tab 1: Algorithm Detail -->
     <div id="tab-detail" class="tab-content active">
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-        <h3 id="algo-title" style="font-size:16px;">冒泡排序</h3>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+        <h2 id="algo-title" style="font-size:18px;">冒泡排序</h2>
         <span id="algo-tag" class="badge badge-green">稳定</span>
         <span id="algo-class" class="badge badge-blue">交换类</span>
       </div>
@@ -480,8 +522,8 @@ table.matrix tr:hover { background: #f1f5f9; }
             </tr>
             <tr>
               <td><b>希尔排序</b></td>
-              <td>O(n<sup>1.3</sup>)</td>
-              <td>O(n)</td>
+              <td>取决于增量</td>
+              <td>O(nlogn)（折半增量）</td>
               <td>O(n²)</td>
               <td>O(1)</td>
               <td><span class="badge badge-red">不稳定</span></td>
@@ -496,7 +538,7 @@ table.matrix tr:hover { background: #f1f5f9; }
               <td>O(1)</td>
               <td><span class="badge badge-green">稳定</span></td>
               <td>顺序 / 链式</td>
-              <td>加flag优化后最好O(n)，每趟1个就位</td>
+              <td>加flag优化后最好O(n)，每趟至少1个就位</td>
             </tr>
             <tr>
               <td><b>快速排序</b></td>
@@ -506,7 +548,7 @@ table.matrix tr:hover { background: #f1f5f9; }
               <td>O(logn)~O(n)</td>
               <td><span class="badge badge-red">不稳定</span></td>
               <td>顺序存储</td>
-              <td>平均性能最优；有序时最坏退化为O(n²)</td>
+              <td>有序且固定取首元素时退化为 O(n²)</td>
             </tr>
             <tr>
               <td><b>简单选择排序</b></td>
@@ -543,7 +585,7 @@ table.matrix tr:hover { background: #f1f5f9; }
               <td>O(d(n+r))</td>
               <td>O(d(n+r))</td>
               <td>O(d(n+r))</td>
-              <td>O(r)</td>
+              <td>O(n+r)（数组分桶）</td>
               <td><span class="badge badge-green">稳定</span></td>
               <td>顺序 / 链式</td>
               <td>不基于比较；低位优先(LSD)分配与收集</td>
@@ -556,17 +598,17 @@ table.matrix tr:hover { background: #f1f5f9; }
     <!-- Tab 3: Flashcards / Quiz -->
     <div id="tab-quiz" class="tab-content">
       <div class="quiz-card">
-        <h4>Q1: 在内部排序中，哪些算法的比较次数与初始序列的初始状态完全无关？</h4>
+        <h3>1. 在带提前退出的冒泡、简单选择、堆排序与归并排序中，哪一种的关键字比较次数只取决于 n？</h3>
         <p>提示：思考时间复杂度三种情况完全一致且比较逻辑固定的算法。</p>
         <button class="btn" style="margin-top:6px;" onclick="toggleQuiz('a1')">查看答案与解析</button>
         <div id="a1" class="quiz-ans">
-          <b>答案：简单选择排序、基数排序（不基于比较）。</b><br>
-          解析：简单选择排序无论初始状态如何，比较次数恒为 n(n-1)/2。注意：堆排序与归并排序的比较次数在不同状态下会有微小差异，但时间复杂度数量级恒为 O(nlogn)。
+          <b>答案：简单选择排序。</b><br>
+          解析：简单选择排序无论初始状态如何，比较次数恒为 n(n-1)/2。注意：堆排序与归并排序的比较次数在不同状态下会有差异。使用提前结束标志的冒泡排序，最好只需比较 n−1 次。
         </div>
       </div>
 
       <div class="quiz-card">
-        <h4>Q2: 经过一趟排序后，能保证至少有一个元素到达最终正确位置的排序算法有哪些？</h4>
+        <h3>2. 经过一趟排序后，哪些排序算法能保证至少有一个元素到达最终正确位置？</h3>
         <p>提示：看排序过程中是否每趟都会产生全局最大/最小值或确定的枢轴。</p>
         <button class="btn" style="margin-top:6px;" onclick="toggleQuiz('a2')">查看答案与解析</button>
         <div id="a2" class="quiz-ans">
@@ -580,7 +622,7 @@ table.matrix tr:hover { background: #f1f5f9; }
       </div>
 
       <div class="quiz-card">
-        <h4>Q3: 为什么快速排序在初始序列基本有序时效率反而最低？如何优化？</h4>
+        <h3>3. 取首元素为枢轴时，为什么有序序列使快速排序退化？如何优化？</h3>
         <p>提示：递归树的高度变化。</p>
         <button class="btn" style="margin-top:6px;" onclick="toggleQuiz('a3')">查看答案与解析</button>
         <div id="a3" class="quiz-ans">
@@ -616,7 +658,7 @@ try {
   var stepIdx = 0;
   var playing = false;
   var timer = null;
-  var soundEnabled = true;
+  var soundEnabled = false;
 
   // Web Audio Context for synthesized local sound
   var AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -656,8 +698,10 @@ try {
     cocktail: `void cocktailSort(int A[], int n) {
   int low = 0, high = n - 1;
   while (low < high) {
-    for (int i = low; i < high; i++) // 正向冒泡最大值
-      if (A[i] > A[i+1]) swap(A[i], A[i+1]);
+    bool changed = false;
+    for (int i = low; i < high; i++)
+      if (A[i] > A[i+1]) { swap(A[i], A[i+1]); changed = true; }
+    if (!changed) break;
     high--;
     for (int j = high; j > low; j--) // 反向冒泡最小值
       if (A[j] < A[j-1]) swap(A[j], A[j-1]);
@@ -682,7 +726,8 @@ try {
       if (A[mid] > tmp) high = mid - 1;
       else low = mid + 1;
     }
-    for (int j = i - 1; j >= high + 1; j--) A[j+1] = A[j]; // 统一后移
+    for (int j = i - 1; j >= high + 1; j--)
+      A[j+1] = A[j]; // 统一后移
     A[high+1] = tmp;
   }
 }`,
@@ -717,9 +762,9 @@ int Partition(int A[], int low, int high) {
   int pivot = A[low]; // 取首元素为枢轴
   while (low < high) {
     while (low < high && A[high] >= pivot) high--;
-    A[low] = A[high];
+    if (low < high) A[low] = A[high];
     while (low < high && A[low] <= pivot) low++;
-    A[high] = A[low];
+    if (low < high) A[high] = A[low];
   }
   A[low] = pivot; return low;
 }`,
@@ -731,13 +776,13 @@ int Partition(int A[], int low, int high) {
   }
 }
 void HeadAdjust(int A[], int k, int len) {
-  A[0] = A[k]; // 暂存
-  for (int i = 2*k; i < len; i *= 2) {
+  int tmp = A[k]; // 下标从 0 开始，根节点不能用作哨兵
+  for (int i = 2*k+1; i < len; i = 2*i+1) {
     if (i + 1 < len && A[i] < A[i+1]) i++; // 取较大子节点
-    if (A[0] >= A[i]) break;
+    if (tmp >= A[i]) break;
     else { A[k] = A[i]; k = i; }
   }
-  A[k] = A[0];
+  A[k] = tmp;
 }`,
     merge: `void mergeSort(int A[], int low, int high) {
   if (low < high) {
@@ -749,13 +794,13 @@ void HeadAdjust(int A[], int k, int len) {
 }`,
     radix: `void radixSort(int A[], int n) {
   int maxVal = getMax(A, n);
-  for (int exp = 1; maxVal / exp > 0; exp *= 10) { // 按位进行LSD分配
-    int count[10] = {0};
-    for (int i = 0; i < n; i++) count[(A[i]/exp)%10]++;
-    for (int i = 1; i < 10; i++) count[i] += count[i-1];
-    for (int i = n - 1; i >= 0; i--)
-      output[--count[(A[i]/exp)%10]] = A[i];
-    for (int i = 0; i < n; i++) A[i] = output[i];
+  for (int exp = 1; maxVal / exp > 0; exp *= 10) {
+    Queue buckets[10] = {}; // 十个空队列
+    for (int i = 0; i < n; i++)
+      enqueue(buckets[(A[i]/exp)%10], A[i]);
+    int k = 0;
+    for (int b = 0; b < 10; b++)
+      while (!empty(buckets[b])) A[k++] = dequeue(buckets[b]);
   }
 }`,
     counting: `void countingSort(int A[], int n) {
@@ -771,96 +816,111 @@ void HeadAdjust(int A[], int k, int len) {
   };
 
   var INFO = {
-    bubble: { title:'冒泡排序', stable:true, cls:'交换类', idea:'两两比较相邻元素，若逆序则交换。每趟将最大元素逐步“冒”到最右侧末尾。', time:'O(n) / O(n²) / O(n²)', space:'O(1)', storage:'顺序 / 链式', exam:'加 flag 优化后最快 O(n)；每趟 1 个元素就位；稳定排序。选择题高频考“第 k 趟后的数组序列”。' },
+    bubble: { title:'冒泡排序', stable:true, cls:'交换类', idea:'两两比较相邻元素，若逆序则交换。每趟将最大元素逐步“冒”到最右侧末尾。', time:'O(n) / O(n²) / O(n²)', space:'O(1)', storage:'顺序 / 链式', exam:'加 flag 优化后最快 O(n)；每趟至少 1 个元素就位；稳定排序。练习时可在每趟结束后暂停，写出当前序列。' },
     cocktail: { title:'双向冒泡排序 (鸡尾酒排序)', stable:true, cls:'交换类', idea:'冒泡排序的变体。一趟从左向右将最大值移至右端，下一趟从右向左将最小值移至左端，双向推进。', time:'O(n) / O(n²) / O(n²)', space:'O(1)', storage:'顺序 / 链式', exam:'适合绝大部分已有序的情况；相比普通冒泡可缩短后半段无用比较。' },
-    insertion: { title:'直接插入排序', stable:true, cls:'插入类', idea:'将序列分为已排序和未排序两部分，每次取未排序区第一个元素，在已排序区从后向前扫描插入。', time:'O(n) / O(n²) / O(n²)', space:'O(1)', storage:'顺序 / 链式', exam:'元素基本有序时效率最高 (仅需 n-1 次比较，0 次移动)；稳定排序；折半插入是其改进版。' },
-    binary: { title:'折半插入排序', stable:true, cls:'插入类', idea:'在查找插入位置时利用折半查找 (Binary Search) 替代顺序查找，减少比较次数。', time:'O(n) / O(n²) / O(n²)', space:'O(1)', storage:'仅顺序存储', exam:'比较次数为 O(nlogn)，与初始状态无关；移动次数仍为 O(n²)，因此总时间复杂度不变；链式存储无法折半！' },
-    shell: { title:'希尔排序 (缩小增量排序)', stable:false, cls:'插入类', idea:'先按增量 d 分组，组内做直接插入排序；逐渐缩小 d 至 1，最后进行一次整体直接插入。', time:'O(n) / O(n¹·³) / O(n²)', space:'O(1)', storage:'仅顺序存储', exam:'不稳定排序；增量序列最后必须为 1；408 经常考查“给定增量序列计算第一/二趟结果”。' },
+    insertion: { title:'直接插入排序', stable:true, cls:'插入类', idea:'将序列分为已排序和未排序两部分，每次取未排序区第一个元素，在已排序区从后向前扫描插入。', time:'O(n) / O(n²) / O(n²)', space:'O(1)', storage:'顺序 / 链式', exam:'完全有序时比较 n−1 次，无后移，本实现仍会写回 n−1 次；稳定排序；折半插入是其改进版。' },
+    binary: { title:'折半插入排序', stable:true, cls:'插入类', idea:'在查找插入位置时利用折半查找 (Binary Search) 替代顺序查找，减少比较次数。', time:'O(nlogn) / O(n²) / O(n²)', space:'O(1)', storage:'仅顺序存储', exam:'比较次数为 Θ(nlogn)，具体次数会因插入位置而变。逆序时仍需 Θ(n²) 次后移。链表不能在常数时间内按下标访问。' },
+    shell: { title:'希尔排序 (缩小增量排序)', stable:false, cls:'插入类', idea:'先按增量 d 分组，组内做直接插入排序；逐渐缩小 d 至 1，最后进行一次整体直接插入。', time:'O(nlogn) / 取决于增量 / O(n²)', space:'O(1)', storage:'仅顺序存储', exam:'不稳定排序；增量序列最后必须为 1；408 经常考查“给定增量序列计算第一/二趟结果”。' },
     selection: { title:'简单选择排序', stable:false, cls:'选择类', idea:'每趟在未排序区中选择最小元素，直接与未排序区首元素交换，已排序区长度+1。', time:'O(n²) / O(n²) / O(n²)', space:'O(1)', storage:'顺序 / 链式', exam:'比较次数恒为 n(n-1)/2，与初始状态无关！移动次数最少 (最多 n-1 次交换)；不稳定排序。' },
-    quick: { title:'快速排序', stable:false, cls:'交换类', idea:'基于分治思想。选枢轴 (pivot) 将数组划分为左右两半，使左边均≤枢轴，右边均≥枢轴，再递归两半。', time:'O(nlogn) / O(nlogn) / O(n²)', space:'O(logn) ~ O(n)', spaceNote:'递归栈深度', storage:'顺序存储', exam:'内部排序中综合平均性能最好；当初始序列已有序时退化为最坏 O(n²)；枢轴归位后最终位置固定；不稳定。' },
-    heap: { title:'堆排序', stable:false, cls:'选择类', idea:'将序列建成大顶堆，堆顶即最大值。将堆顶与末尾交换，再对剩余堆顶做筛选调整，反复执行。', time:'O(nlogn) / O(nlogn) / O(nlogn)', space:'O(1)', storage:'仅顺序存储', exam:'建堆时间 O(n)，排序时间 O(nlogn)；时间复杂度与初始状态无关！最适合在大规模数据中求 Top-K 元素。' },
-    merge: { title:'归并排序', stable:true, cls:'归并类', idea:'分治思想。递归对半拆分为子区间，直至长度为 1，再自底向上将两个有序子区间合并。', time:'O(nlogn) / O(nlogn) / O(nlogn)', space:'O(n)', storage:'顺序 / 链式', exam:'唯一具有 O(nlogn) 且稳定的内部排序；空间复杂度 O(n) 是其主要缺点；外部排序的基础 (多路归并)。' },
-    radix: { title:'基数排序', stable:true, cls:'基数类', idea:'不基于比较的排序。从最低位到最高位 (LSD)，按当前位数值进行 10 个桶的“分配”与“收集”。', time:'O(d(n+r))', space:'O(r)', storage:'顺序 / 链式', exam:'非比较排序，复杂度与 n 的对数无关；稳定；适合关键字可拆解为多位（如整数、身份证号、字符串）的场景。' },
-    counting: { title:'计数排序', stable:true, cls:'线性非比较', idea:'统计每个数值出现的频次，直接通过频次计算每个元素在最终数组中的位置。', time:'O(n+k)', space:'O(k)', storage:'顺序存储', exam:'当数值范围 k 较小（如学生成绩 0-100）时时间复杂度线性 O(n)；当最大最小值相差极大时不适用。' }
+    quick: { title:'快速排序', stable:false, cls:'交换类', idea:'基于分治思想。选枢轴 (pivot) 将数组划分为左右两半，使左边均≤枢轴，右边均≥枢轴，再递归两半。', time:'O(nlogn) / O(nlogn) / O(n²)', space:'O(logn) ~ O(n)', spaceNote:'递归栈深度', storage:'顺序存储', exam:'本例取首元素为枢轴，初始序列有序时退化为最坏 O(n²)；枢轴归位后最终位置固定；不稳定。' },
+    heap: { title:'堆排序', stable:false, cls:'选择类', idea:'将序列建成大顶堆，堆顶即最大值。将堆顶与末尾交换，再对剩余堆顶做筛选调整，反复执行。', time:'O(nlogn) / O(nlogn) / O(nlogn)', space:'O(1)', storage:'仅顺序存储', exam:'建堆时间 O(n)，排序时间 O(nlogn)；比较次数随初始序列变化。求最大的 K 个元素可维护一个大小为 K 的小顶堆。' },
+    merge: { title:'归并排序', stable:true, cls:'归并类', idea:'分治思想。递归对半拆分为子区间，直至长度为 1，再自底向上将两个有序子区间合并。', time:'O(nlogn) / O(nlogn) / O(nlogn)', space:'O(n)', storage:'顺序 / 链式', exam:'归并时遇到相等关键字先取左边，才能保持稳定；空间复杂度 O(n) 是其主要缺点；外部排序的基础 (多路归并)。' },
+    radix: { title:'基数排序', stable:true, cls:'基数类', idea:'不基于比较的排序。从最低位到最高位 (LSD)，按当前位数值进行 10 个桶的“分配”与“收集”。', time:'O(d(n+r))', space:'O(n+r)（数组分桶）', storage:'顺序 / 链式', exam:'非比较排序，复杂度与 n 的对数无关；稳定；适合关键字可拆解为多位（如整数、身份证号、字符串）的场景。' },
+    counting: { title:'计数排序', stable:true, cls:'线性非比较', idea:'统计每个数值出现的频次，直接通过频次计算每个元素在最终数组中的位置。', time:'O(n+k)', space:'O(k)', storage:'顺序存储', exam:'此处只还原数值。若要稳定地排序带附加信息的记录，可用前缀和确定位置、从右向左写入辅助数组，空间 O(n+k)。' }
   };
+
+
+  var seek = document.getElementById('seek');
+  var prevBtn = document.getElementById('btn-prev');
+  var nextBtn = document.getElementById('btn-next');
+  var playBtn = document.getElementById('btn-play');
+  var input = document.getElementById('custom-input');
+  var errorEl = document.getElementById('error');
+  var sample = [], frame;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function resizeCanvas() {
     var dpr = window.devicePixelRatio || 1;
-    var w = canvas.clientWidth;
-    canvas.width = w * dpr;
-    canvas.height = 220 * dpr;
+    canvas.width = Math.round(canvas.clientWidth * dpr);
+    canvas.height = Math.round(canvas.clientHeight * dpr);
     ctx.scale(dpr, dpr);
   }
 
-  function draw(hl) {
-    var w = canvas.clientWidth, h = 220;
+  // 纵轴始终按初始数组缩放，暂存或写回最大值时，其他柱子保持高度。
+  function draw(st, progress, exchange) {
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var n = st.arr.length, pitch = (w - 8) / n;
+    var bw = Math.min(78, pitch * 0.78);
+    var max = Math.max(1, ...sample);
+    var dense = pitch < 20;
+    var digits = String(max).length;
+    var labelFits = pitch >= digits * 7 + 2;
     ctx.clearRect(0, 0, w, h);
-    var n = rawArray.length;
-    if (n === 0) return;
-
-    var gap = Math.max(3, Math.floor(w / n * 0.12));
-    var bw = (w - gap * (n + 1)) / n;
-    var maxV = Math.max.apply(null, rawArray.concat([10]));
-
+    ctx.textAlign = 'center';
+    var base = h - (dense ? 17 : 25);
     for (var i = 0; i < n; i++) {
-      var x = gap + i * (bw + gap);
-      var bh = (rawArray[i] / maxV) * (h - 55);
-      var y = h - bh - 24;
-
-      // Color selection logic based on step highlight state
-      var color = '#93c5fd'; // Default light blue
-      if (hl) {
-        if (hl.sorted && hl.sorted.indexOf(i) >= 0) color = '#22c55e'; // Sorted Green
-        else if (hl.sub && hl.sub.indexOf(i) >= 0) color = '#06b6d4'; // Subgroup Cyan
-        else if (hl.pivot === i) color = '#a855f7'; // Pivot Purple
-        else if (hl.compare && hl.compare.indexOf(i) >= 0) color = '#eab308'; // Compare Yellow
-        else if (hl.swap && hl.swap.indexOf(i) >= 0) color = '#ef4444'; // Swap Red
+      var x = 4 + (i + 0.5) * pitch;
+      var active = st.indices.includes(i) && st.type !== 'sorted';
+      if (active) {
+        ctx.fillStyle = st.type === 'swap' ? '#fee2e2' : '#fef3c7';
+        ctx.fillRect(x - pitch * .48, 2, pitch * .96, base + 1);
       }
+      if (!dense || i % 5 === 0) {
+        ctx.fillStyle = active ? '#0f172a' : '#475569';
+        ctx.font = '11px sans-serif';
+        ctx.fillText(i, x, h - 6);
+      }
+    }
+    for (var i = 0; i < n; i++) {
+      var x = 4 + (i + 0.5) * pitch;
+      var value = st.arr[i], bh = Math.max(2, value / max * (base - 44));
+      var y = base - bh;
+      var active = st.indices.includes(i) && st.type !== 'sorted';
+      var color = '#93c5fd';
+      if (st.sub.includes(i)) color = '#06b6d4';
+      if (st.sorted.includes(i)) color = '#22c55e';
+      if (active) color = st.type === 'swap' ? '#ef4444' : '#eab308';
+      if (st.pointers.pivot === i || (algoSel.value === 'quick' && st.line === 8 && active)) color = '#a855f7';
 
-      // Draw Bar
+      // 仅对真实交换做横向位移；赋值和写回在原位置着色。
+      if (exchange && active) {
+        var from = st.indices[0] === i ? st.indices[1] : st.indices[0];
+        x += (from - i) * pitch * (1 - progress);
+        y -= (from < i ? 19 : 5) * Math.sin(Math.PI * progress);
+      }
       ctx.fillStyle = color;
       ctx.beginPath();
-      if(ctx.roundRect) ctx.roundRect(x, y, bw, bh, 4);
-      else ctx.rect(x, y, bw, bh);
+      if (ctx.roundRect) ctx.roundRect(x - bw / 2, y, bw, bh, 4);
+      else ctx.rect(x - bw / 2, y, bw, bh);
       ctx.fill();
-
-      // Value text above bar
-      ctx.fillStyle = '#334155';
-      ctx.font = Math.min(12, bw * 0.45) + 'px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(rawArray[i], x + bw / 2, y - 4);
-
-      // Index label below bar
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '10px sans-serif';
-      ctx.fillText(i, x + bw / 2, h - 8);
-
-      // Draw Pointers tags (e.g., i, j, low, high, pivot) above value text
-      if (hl && hl.pointers) {
-        var tags = [];
-        for (var pKey in hl.pointers) {
-          if (hl.pointers[pKey] === i) tags.push(pKey);
-        }
-        if (tags.length > 0) {
-          ctx.fillStyle = '#ef4444';
-          ctx.font = 'bold 10px sans-serif';
-          ctx.fillText(tags.join(','), x + bw / 2, y - 16);
-        }
+      if (labelFits) {
+        ctx.fillStyle = '#1e293b';
+        ctx.font = (pitch > 36 ? '600 14px' : '600 11px') + ' sans-serif';
+        ctx.fillText(value, x, y - 5);
       }
     }
   }
 
-  function showCode(algo, lineNum) {
-    var lines = CODES[algo].split('\n');
-    var html = '';
-    for (var i = 0; i < lines.length; i++) {
-      if (i === lineNum) {
-        html += '<span style="background:rgba(234,179,8,0.25); color:#fde047; display:block; border-left:3px solid #eab308; padding-left:8px;">→ ' + escapeHtml(lines[i]) + '</span>';
-      } else {
-        html += '<span style="display:block; padding-left:11px;">' + escapeHtml(lines[i]) + '</span>';
-      }
+  function paint(st, animate) {
+    cancelAnimationFrame(frame);
+    var exchange = animate && !reduced.matches && st.type === 'swap' &&
+      st.indices.length === 2 && (['bubble','cocktail','selection'].includes(algoSel.value) ||
+      (algoSel.value === 'heap' && st.line === 3));
+    if (!exchange) { draw(st, 1, false); return; }
+    var start = performance.now(), duration = Math.min(260, delay() * .78);
+    function move(now) {
+      var t = Math.max(0, Math.min(1, (now - start) / duration));
+      draw(st, t * t * (3 - 2 * t), true);
+      if (t < 1) frame = requestAnimationFrame(move);
     }
-    codeEl.innerHTML = html;
+    move(start);
+  }
+
+  function showCode(algo, lineNum) {
+    codeEl.innerHTML = CODES[algo].split('\n').map(function(line, i) {
+      return '<span class="' + (i === lineNum ? 'current' : '') + '"><em>' +
+        (i + 1) + '</em>' + escapeHtml(line) + '</span>';
+    }).join('');
   }
 
   function escapeHtml(str) {
@@ -872,11 +932,12 @@ void HeadAdjust(int A[], int k, int len) {
     var work = origArr.slice();
     var n = work.length;
     var sorted = [];
-    var cmpCount = 0, swapCount = 0;
+    var cmpCount = 0, swapCount = 0, held = "";
 
     function pushStep(type, indices, msg, line, pointers, subRange) {
       s.push({
         arr: work.slice(),
+        held: held,
         type: type,
         indices: indices || [],
         msg: msg,
@@ -895,11 +956,11 @@ void HeadAdjust(int A[], int k, int len) {
         var flag = false;
         for (var j = 0; j < n - 1 - i; j++) {
           cmpCount++;
-          pushStep('compare', [j, j+1], '比较 A['+j+']=' + work[j] + ' 与 A['+(j+1)+']=' + work[j+1], 4, {i:i, j:j});
+          pushStep('compare', [j, j+1], work[j] + (work[j] > work[j+1] ? ' > ' + work[j+1] + '，逆序，下一步交换。' : (work[j] === work[j+1] ? ' = ' + work[j+1] + '，相等时不交换，保留原有次序。' : ' < ' + work[j+1] + '，顺序正确，无需交换。')), 4, {i:i, j:j});
           if (work[j] > work[j+1]) {
             var t = work[j]; work[j] = work[j+1]; work[j+1] = t;
             swapCount++;
-            pushStep('swap', [j, j+1], '逆序，交换 A['+j+'] 和 A['+(j+1)+']', 5, {i:i, j:j});
+            pushStep('swap', [j, j+1], work[j+1] + ' > ' + work[j] + '，交换后较大的 ' + work[j+1] + ' 向右移动一格。', 5, {i:i, j:j});
             flag = true;
           }
         }
@@ -921,7 +982,7 @@ void HeadAdjust(int A[], int k, int len) {
         var swapped = false;
         for (var c1 = low; c1 < high; c1++) {
           cmpCount++;
-          pushStep('compare', [c1, c1+1], '正向比较 A['+c1+'] 与 A['+(c1+1)+']', 4, {low:low, high:high, i:c1});
+          pushStep('compare', [c1, c1+1], '正向比较 A['+c1+'] 与 A['+(c1+1)+']', 5, {low:low, high:high, i:c1});
           if (work[c1] > work[c1+1]) {
             var t1 = work[c1]; work[c1] = work[c1+1]; work[c1+1] = t1;
             swapCount++; swapped = true;
@@ -932,7 +993,7 @@ void HeadAdjust(int A[], int k, int len) {
         if(!swapped) break;
         for (var c2 = high; c2 > low; c2--) {
           cmpCount++;
-          pushStep('compare', [c2-1, c2], '反向比较 A['+(c2-1)+'] 与 A['+c2+']', 8, {low:low, high:high, j:c2});
+          pushStep('compare', [c2-1, c2], '反向比较 A['+(c2-1)+'] 与 A['+c2+']', 9, {low:low, high:high, j:c2});
           if (work[c2] < work[c2-1]) {
             var t2 = work[c2]; work[c2] = work[c2-1]; work[c2-1] = t2;
             swapCount++;
@@ -949,17 +1010,18 @@ void HeadAdjust(int A[], int k, int len) {
       sorted.push(0);
       for (var i = 1; i < n; i++) {
         var tmp = work[i], j = i - 1;
+        held = "暂存 tmp = " + tmp;
         pushStep('compare', [i], '取出待插入元素 A['+i+']=' + tmp, 2, {i:i, j:j});
         while (j >= 0) {
           cmpCount++;
-          pushStep('compare', [j, j+1], '比较 A['+j+']=' + work[j] + ' 与 tmp=' + tmp, 3, {i:i, j:j});
+          pushStep('compare', [j], '比较 A['+j+']=' + work[j] + ' 与 tmp=' + tmp, 3, {i:i, j:j});
           if (work[j] > tmp) {
             work[j+1] = work[j]; swapCount++;
             pushStep('swap', [j, j+1], 'A['+j+'] > tmp，后移到位置 ' + (j+1), 4, {i:i, j:j});
             j--;
           } else break;
         }
-        work[j+1] = tmp; swapCount++;
+        held = ""; work[j+1] = tmp; swapCount++;
         pushStep('swap', [j+1], '将 tmp=' + tmp + ' 插入位置 ' + (j+1), 7, {i:i, j:j+1});
         sorted.push(i);
       }
@@ -970,6 +1032,7 @@ void HeadAdjust(int A[], int k, int len) {
       sorted.push(0);
       for (var i = 1; i < n; i++) {
         var tmp = work[i], low = 0, high = i - 1;
+        held = "暂存 tmp = " + tmp;
         pushStep('compare', [i], '取出待插入元素 A['+i+']=' + tmp, 2, {i:i, low:low, high:high});
         while (low <= high) {
           var mid = Math.floor((low + high) / 2);
@@ -981,10 +1044,10 @@ void HeadAdjust(int A[], int k, int len) {
         pushStep('compare', [], '找到插入位置: high+1 = ' + (high+1), 8, {i:i, low:low, high:high});
         for (var k = i - 1; k >= high + 1; k--) {
           work[k+1] = work[k]; swapCount++;
-          pushStep('swap', [k, k+1], '元素 A['+k+'] 后移', 10, {i:i, j:k});
+          pushStep('swap', [k, k+1], '元素 A['+k+'] 后移', 9, {i:i, j:k});
         }
-        work[high+1] = tmp; swapCount++;
-        pushStep('swap', [high+1], '插入 tmp=' + tmp + ' 到位置 ' + (high+1), 11, {i:i});
+        held = ""; work[high+1] = tmp; swapCount++;
+        pushStep('swap', [high+1], '插入 tmp=' + tmp + ' 到位置 ' + (high+1), 10, {i:i});
         sorted.push(i);
       }
     }
@@ -995,18 +1058,19 @@ void HeadAdjust(int A[], int k, int len) {
         pushStep('compare', [], '设置增量 d = ' + d, 1, {d:d});
         for (var i = d; i < n; i++) {
           var tmp = work[i], j = i - d;
+        held = "暂存 tmp = " + tmp;
           pushStep('compare', [i], '组内取出 A['+i+']=' + tmp + ' (增量间隔' + d + ')', 3, {i:i, j:j});
           while (j >= 0) {
             cmpCount++;
-            pushStep('compare', [j, j+d], '组内比较 A['+j+']=' + work[j] + ' 与 tmp=' + tmp, 5, {i:i, j:j});
+            pushStep('compare', [j], '组内比较 A['+j+']=' + work[j] + ' 与 tmp=' + tmp, 4, {i:i, j:j});
             if (work[j] > tmp) {
               work[j+d] = work[j]; swapCount++;
-              pushStep('swap', [j, j+d], '后移 A['+j+'] 至 ' + (j+d), 6, {i:i, j:j});
+              pushStep('swap', [j, j+d], '后移 A['+j+'] 至 ' + (j+d), 5, {i:i, j:j});
               j -= d;
             } else break;
           }
-          work[j+d] = tmp; swapCount++;
-          pushStep('swap', [j+d], '插入 tmp=' + tmp + ' 到位置 ' + (j+d), 8, {i:i});
+          held = ""; work[j+d] = tmp; swapCount++;
+          pushStep('swap', [j+d], '插入 tmp=' + tmp + ' 到位置 ' + (j+d), 7, {i:i});
         }
       }
       for (var k4 = 0; k4 < n; k4++) sorted.push(k4);
@@ -1022,15 +1086,15 @@ void HeadAdjust(int A[], int k, int len) {
           pushStep('compare', [min, j], '比较 A['+j+']=' + work[j] + ' 与 当前最小 A['+min+']=' + work[min], 4, {i:i, j:j, min:min});
           if (work[j] < work[min]) {
             min = j;
-            pushStep('compare', [min], '更新最小值索引 min = ' + min, 5, {i:i, j:j, min:min});
+            pushStep('compare', [min], '更新最小值索引 min = ' + min, 4, {i:i, j:j, min:min});
           }
         }
         if (min !== i) {
           var t = work[i]; work[i] = work[min]; work[min] = t; swapCount++;
-          pushStep('swap', [i, min], '交换最小元素 A['+min+'] 到位置 ' + i, 7, {i:i, min:min});
+          pushStep('swap', [i, min], '交换最小元素 A['+min+'] 到位置 ' + i, 6, {i:i, min:min});
         }
         sorted.push(i);
-        pushStep('sorted', [i], 'A['+i+']=' + work[i] + ' 已确定最终位置', 7, {i:i});
+        pushStep('sorted', [i], 'A['+i+']=' + work[i] + ' 已确定最终位置', 6, {i:i});
       }
       sorted.push(n - 1);
     }
@@ -1039,33 +1103,34 @@ void HeadAdjust(int A[], int k, int len) {
     else if (algo === 'quick') {
       function partition(low, high) {
         var pivot = work[low];
-        pushStep('compare', [low], '选首元素 A['+low+']=' + pivot + ' 作为枢轴 (Pivot)', 7, {low:low, high:high}, subRange(low, high));
+        held = "暂存 pivot = " + pivot;
+        pushStep('compare', [low], '选首元素 A['+low+']=' + pivot + ' 作为枢轴 (Pivot)', 8, {low:low, high:high}, subRange(low, high));
         var i = low, j = high;
         while (i < j) {
           while (i < j) {
             cmpCount++;
-            pushStep('compare', [j], 'high 向左扫描: A['+j+']=' + work[j] + ' 与 pivot=' + pivot, 9, {low:i, high:j}, subRange(low, high));
+            pushStep('compare', [j], 'high 向左扫描: A['+j+']=' + work[j] + ' 与 pivot=' + pivot, 10, {low:i, high:j}, subRange(low, high));
             if (work[j] >= pivot) j--;
             else break;
           }
           if (i < j) {
             work[i] = work[j]; swapCount++;
-            pushStep('swap', [i, j], '将较小元素 A['+j+'] 覆盖到 A['+i+']', 10, {low:i, high:j}, subRange(low, high));
+            pushStep('swap', [i, j], '将较小元素 A['+j+'] 覆盖到 A['+i+']', 11, {low:i, high:j}, subRange(low, high));
           }
           while (i < j) {
             cmpCount++;
-            pushStep('compare', [i], 'low 向右扫描: A['+i+']=' + work[i] + ' 与 pivot=' + pivot, 11, {low:i, high:j}, subRange(low, high));
+            pushStep('compare', [i], 'low 向右扫描: A['+i+']=' + work[i] + ' 与 pivot=' + pivot, 12, {low:i, high:j}, subRange(low, high));
             if (work[i] <= pivot) i++;
             else break;
           }
           if (i < j) {
             work[j] = work[i]; swapCount++;
-            pushStep('swap', [i, j], '将较大元素 A['+i+'] 覆盖到 A['+j+']', 12, {low:i, high:j}, subRange(low, high));
+            pushStep('swap', [i, j], '将较大元素 A['+i+'] 覆盖到 A['+j+']', 13, {low:i, high:j}, subRange(low, high));
           }
         }
-        work[i] = pivot; swapCount++;
+        held = ""; work[i] = pivot; swapCount++;
         sorted.push(i);
-        pushStep('sorted', [i], '枢轴 ' + pivot + ' 归位到位置 ' + i, 14, {pivot:i}, subRange(low, high));
+        pushStep('sorted', [i], '枢轴 ' + pivot + ' 归位到位置 ' + i, 15, {pivot:i}, subRange(low, high));
         return i;
       }
       function subRange(l, h) {
@@ -1085,14 +1150,16 @@ void HeadAdjust(int A[], int k, int len) {
     else if (algo === 'heap') {
       function sift(k, len) {
         var tmp = work[k];
+        held = "暂存 tmp = " + tmp;
         pushStep('compare', [k], '调整以 A['+k+']=' + tmp + ' 为根的子树堆', 8, {k:k});
         for (var i = 2 * k + 1; i < len; i = 2 * i + 1) {
           if (i + 1 < len) {
             cmpCount++;
+            pushStep('compare', [i,i+1], '先比较左右孩子，选择较大的一个', 10, {k:k,i:i});
             if (work[i] < work[i+1]) i++; // 取较大子节点
           }
           cmpCount++;
-          pushStep('compare', [k, i], '比较根节点与较大子节点 A['+i+']=' + work[i], 10, {k:k, i:i});
+          pushStep('compare', [i], '比较暂存值 ' + tmp + ' 与较大子节点 A['+i+']=' + work[i], 11, {k:k, i:i});
           if (tmp >= work[i]) break;
           else {
             work[k] = work[i]; swapCount++;
@@ -1100,18 +1167,18 @@ void HeadAdjust(int A[], int k, int len) {
             k = i;
           }
         }
-        work[k] = tmp; swapCount++;
+        held = ""; work[k] = tmp; swapCount++;
         pushStep('swap', [k], '放入暂存值 ' + tmp, 14, {k:k});
       }
 
-      pushStep('compare', [], '开始构建初始大顶堆', 2);
+      pushStep('compare', [], '开始构建初始大顶堆', 1);
       for (var i = Math.floor(n / 2) - 1; i >= 0; i--) sift(i, n);
-      pushStep('sorted', [], '初始大顶堆建立完毕！堆顶为全局最大值', 2);
+      pushStep('sorted', [], '初始大顶堆建立完毕！堆顶为全局最大值', 1);
 
       for (var j = n - 1; j > 0; j--) {
         var t = work[0]; work[0] = work[j]; work[j] = t; swapCount++;
         sorted.unshift(j);
-        pushStep('swap', [0, j], '堆顶最大值 A[0]=' + t + ' 与末尾 A['+j+'] 交换', 4, {j:j});
+        pushStep('swap', [0, j], '堆顶最大值 A[0]=' + t + ' 与末尾 A['+j+'] 交换', 3, {j:j});
         sift(0, j);
       }
       sorted.unshift(0);
@@ -1153,8 +1220,8 @@ void HeadAdjust(int A[], int k, int len) {
     else if (algo === 'radix') {
       var maxV = Math.max.apply(null, work);
       for (var exp = 1; Math.floor(maxV / exp) > 0; exp *= 10) {
-        var expName = exp === 1 ? '个' : exp === 10 ? '十' : '百';
-        pushStep('compare', [], '按第 ' + expName + ' 位 (exp=' + exp + ') 进行桶分配', 3);
+        var expName = exp === 1 ? '个' : exp === 10 ? '十' : exp === 100 ? '百' : '千';
+        pushStep('compare', [], '按' + expName + '位 (exp=' + exp + ') 进行桶分配', 3);
         var buckets = Array.from({length: 10}, function(){ return []; });
         for (var i = 0; i < n; i++) {
           var digit = Math.floor(work[i] / exp) % 10;
@@ -1181,14 +1248,14 @@ void HeadAdjust(int A[], int k, int len) {
       var count = new Array(range).fill(0);
       for (var i = 0; i < n; i++) {
         count[work[i] - min]++;
-        pushStep('compare', [i], '统计频次: A['+i+']=' + work[i], 5);
+        pushStep('compare', [i], '统计频次: A['+i+']=' + work[i], 4);
       }
       var idx = 0;
       for (var r = 0; r < range; r++) {
         while (count[r] > 0) {
           work[idx] = r + min; swapCount++;
           sorted.push(idx);
-          pushStep('swap', [idx], '写回数值 ' + work[idx] + ' 到位置 ' + idx, 8);
+          pushStep('swap', [idx], '写回数值 ' + work[idx] + ' 到位置 ' + idx, 7);
           count[r]--;
           idx++;
         }
@@ -1196,85 +1263,79 @@ void HeadAdjust(int A[], int k, int len) {
     }
 
     // Final Completion Step
-    pushStep('sorted', sorted, '✅ 排序完成！', -1);
+    pushStep('sorted', sorted, '排序完成。共比较 ' + cmpCount + ' 次，交换或写回 ' + swapCount + ' 次。', -1);
     return s;
   }
 
-  function renderStep() {
-    if (stepIdx >= steps.length) {
-      playing = false;
-      document.getElementById('btn-play').textContent = '▶ 播放';
-      return;
-    }
+
+  // 第 0 步为原始样本，之后每个快照完整记录当时的统计与状态。
+  function renderStep(index, animate) {
+    stepIdx = Math.max(0, Math.min(index, steps.length - 1));
     var st = steps[stepIdx];
-    rawArray = st.arr;
-    
-    var hl = {
-      sorted: st.sorted,
-      compare: st.type === 'compare' ? st.indices : [],
-      swap: st.type === 'swap' ? st.indices : [],
-      pointers: st.pointers,
-      sub: st.sub
-    };
-    if (st.pointers && st.pointers.pivot !== undefined) hl.pivot = st.pointers.pivot;
-
-    draw(hl);
+    seek.value = stepIdx;
+    prevBtn.disabled = stepIdx === 0;
+    nextBtn.disabled = stepIdx === steps.length - 1;
+    if (nextBtn.disabled) pause();
+    else if (!playing) playBtn.textContent = '播放';
+    paint(st, animate);
+    canvas.setAttribute('aria-label', '当前数组 ' + st.arr.join('，'));
     msgEl.textContent = st.msg;
+    // 小屏密集排列时单列整组数值，避免把数字缩成无法辨认的标注。
+    var vars = Object.entries(st.pointers).map(function(p) { return p[0] + ' = ' + p[1]; });
+    if (st.held) vars.push(st.held);
+    if (st.type === 'swap' && st.indices.length === 2) {
+      var a = st.indices[0], b = st.indices[1];
+      var copied = ['insertion','binary','shell','quick','heap'].includes(algoSel.value) && !(algoSel.value === 'heap' && st.line === 3);
+      if (copied && ((algoSel.value === 'quick' && st.line === 11) || algoSel.value === 'heap')) {
+        var source = b; b = a; a = source;
+      }
+      vars.push('A[' + a + ']' + (copied ? ' → ' : ' ↔ ') + 'A[' + b + ']');
+    }
+    if ((canvas.clientWidth - 8) / st.arr.length < String(Math.max(...sample)).length * 7 + 2) {
+      vars.unshift('数组 [' + st.arr.join(', ') + ']');
+    } else if (st.indices.length && st.type !== 'sorted' && !(st.type === 'swap' && st.indices.length === 2)) {
+      vars.push(st.indices.map(function(i) { return 'A[' + i + '] = ' + st.arr[i]; }).join('  '));
+    }
+    document.getElementById('variables').textContent = vars.join('   ·   ') || '数组下标从 0 开始';
     showCode(algoSel.value, st.line);
-
     cmpEl.textContent = st.cmps;
     swapEl.textContent = st.swaps;
-    stepEl.textContent = (stepIdx + 1) + '/' + steps.length;
-
-    // Play tone feedback for modified/compared bar value
-    if (st.indices && st.indices.length > 0 && st.arr[st.indices[0]]) {
-      var val = st.arr[st.indices[0]];
-      var maxV = Math.max.apply(null, st.arr.concat([100]));
-      playTone(200 + (val / maxV) * 600);
-    }
-
-    stepIdx++;
+    stepEl.textContent = stepIdx + '/' + (steps.length - 1);
+    if (animate && st.indices.length) playTone(200 + st.arr[st.indices[0]] / Math.max(1, ...sample) * 600);
   }
 
-  function play() {
-    if (playing) {
-      playing = false;
-      document.getElementById('btn-play').textContent = '▶ 播放';
-      clearInterval(timer);
-      return;
-    }
-    if (stepIdx >= steps.length) reset();
-    playing = true;
-    document.getElementById('btn-play').textContent = '⏸ 暂停';
-
-    var speed = 11 - parseInt(speedEl.value);
-    timer = setInterval(function() {
-      renderStep();
-      if (stepIdx >= steps.length) {
-        playing = false;
-        document.getElementById('btn-play').textContent = '▶ 播放';
-        clearInterval(timer);
-      }
-    }, speed * 60);
-  }
-
-  function reset() {
+  function delay() { return (11 - Number(speedEl.value)) * 80; }
+  function pause() {
     playing = false;
-    clearInterval(timer);
-    document.getElementById('btn-play').textContent = '▶ 播放';
-
-    stepIdx = 0;
-    cmpEl.textContent = '0';
-    swapEl.textContent = '0';
-    stepEl.textContent = '0/' + steps.length;
-
-    generateArray();
-    steps = generateSteps(algoSel.value, rawArray);
-    
-    draw({});
-    msgEl.textContent = '初始化完成，共 ' + steps.length + ' 步，点击「播放」或「下一步」开始模拟';
-    showCode(algoSel.value, -1);
+    clearTimeout(timer);
+    playBtn.textContent = stepIdx === steps.length - 1 ? '重播' : '播放';
+    if (steps[stepIdx]) paint(steps[stepIdx], false);
+  }
+  function advance() {
+    renderStep(stepIdx + 1, true);
+    if (playing) timer = setTimeout(advance, delay());
+  }
+  function play() {
+    if (playing) { pause(); return; }
+    if (stepIdx === steps.length - 1) renderStep(0);
+    playing = true;
+    playBtn.textContent = '暂停';
+    advance();
+  }
+  function reset() {
+    clearTimeout(timer);
+    playing = false;
+    playBtn.textContent = '播放';
+    errorEl.textContent = '';
+    input.value = sample.join(',');
+    steps = generateSteps(algoSel.value, sample);
+    seek.max = steps.length;
+    steps.unshift({ arr:sample, type:'start', indices:[], pointers:{}, sub:[], sorted:[],
+      msg:INFO[algoSel.value].idea, line:-1, cmps:0, swaps:0 });
+    countEl.value = sample.length;
+    document.getElementById('count-val').value = sample.length;
     updateInfo(algoSel.value);
+    renderStep(0);
   }
 
   function generateArray() {
@@ -1286,7 +1347,7 @@ void HeadAdjust(int A[], int k, int len) {
       for (var i = 0; i < count; i++) rawArray.push(Math.floor(Math.random() * 85) + 10);
     } else if (type === 'nearly') {
       for (var j = 0; j < count; j++) rawArray.push(j * 4 + 10);
-      // Swap 2 pairs randomly
+      // 随机交换一对相邻元素
       var p1 = Math.floor(Math.random() * (count - 1));
       var t = rawArray[p1]; rawArray[p1] = rawArray[p1+1]; rawArray[p1+1] = t;
     } else if (type === 'reversed') {
@@ -1317,56 +1378,60 @@ void HeadAdjust(int A[], int k, int len) {
     document.getElementById('algo-exam').textContent = info.exam;
   }
 
-  document.getElementById('btn-play').addEventListener('click', play);
-  
-  document.getElementById('btn-next').addEventListener('click', function() {
-    if (playing) play();
-    renderStep();
-  });
 
-  document.getElementById('btn-prev').addEventListener('click', function() {
-    if (playing) play();
-    if (stepIdx > 1) {
-      stepIdx -= 2;
-      renderStep();
-    }
-  });
+  function refreshSample() {
+    generateArray();
+    sample = rawArray.slice();
+    reset();
+  }
 
+  playBtn.addEventListener('click', play);
+  nextBtn.addEventListener('click', function() { pause(); renderStep(stepIdx + 1, true); });
+  prevBtn.addEventListener('click', function() { pause(); renderStep(stepIdx - 1); });
+  seek.addEventListener('input', function() {
+    pause(); renderStep(Number(seek.value));
+  });
   document.getElementById('btn-reset').addEventListener('click', reset);
-  algoSel.addEventListener('change', reset);
-  presetSel.addEventListener('change', reset);
-  countEl.addEventListener('change', reset);
-
-  document.getElementById('btn-apply-custom').addEventListener('click', function() {
-    var inputStr = document.getElementById('custom-input').value.trim();
-    if (!inputStr) return;
-    var parsed = inputStr.split(/[,，\s]+/).map(Number).filter(function(n) { return !isNaN(n) && n > 0; });
-    if (parsed.length > 1) {
-      rawArray = parsed.slice(0, 30); // Max 30 elements
-      countEl.value = rawArray.length;
-      playing = false; clearInterval(timer);
-      document.getElementById('btn-play').textContent = '▶ 播放';
-      stepIdx = 0;
-      steps = generateSteps(algoSel.value, rawArray);
-      draw({});
-      msgEl.textContent = '已应用自定义数组 (共 ' + rawArray.length + ' 个元素)';
-      showCode(algoSel.value, -1);
-    }
+  document.getElementById('btn-sample').addEventListener('click', function() {
+    if (['408exam', 'custom', 'reversed'].includes(presetSel.value)) presetSel.value = 'random';
+    refreshSample();
   });
+  algoSel.addEventListener('change', reset);
+  presetSel.addEventListener('change', refreshSample);
+  countEl.addEventListener('input', function() { document.getElementById('count-val').value = countEl.value; });
+  countEl.addEventListener('change', function() {
+    if (['custom', '408exam'].includes(presetSel.value)) presetSel.value = 'random';
+    refreshSample();
+  });
+  function updateSpeed() {
+    document.getElementById('speed-val').value = speedEl.value;
+    if (playing) { clearTimeout(timer); timer = setTimeout(advance, delay()); }
+  }
+  speedEl.addEventListener('input', updateSpeed);
 
+  function applyCustom() {
+    var fields = input.value.trim().split(/[,，\s]+/);
+    // 计数排序按数值范围分配内存，基数排序依赖十进制整数位。
+    if (fields.length < 2 || fields.length > 30 || fields.some(function(v) {
+      return !/^\d+$/.test(v) || Number(v) > 9999;
+    })) {
+      pause();
+      errorEl.textContent = '请输入 2～30 个 0～9999 的整数，用逗号或空格分开。';
+      return;
+    }
+    sample = fields.map(Number);
+    presetSel.value = 'custom';
+    reset();
+  }
+  document.getElementById('btn-apply-custom').addEventListener('click', applyCustom);
+  input.addEventListener('keydown', function(e) { if (e.key === 'Enter') applyCustom(); });
   soundBtn.addEventListener('click', function() {
     soundEnabled = !soundEnabled;
-    soundBtn.textContent = soundEnabled ? '🔊 音效: 开' : '🔇 音效: 关';
+    soundBtn.textContent = soundEnabled ? '关闭音效' : '开启音效';
+    soundBtn.setAttribute('aria-pressed', String(soundEnabled));
   });
-
-  window.addEventListener('resize', function() {
-    resizeCanvas();
-    if (steps.length && stepIdx > 0) {
-      var st = steps[Math.min(stepIdx - 1, steps.length - 1)];
-      rawArray = st.arr;
-      draw({ sorted: st.sorted });
-    } else draw({});
-  });
+  window.addEventListener('resize', function() { resizeCanvas(); renderStep(stepIdx); });
+  document.addEventListener('visibilitychange', function() { if (document.hidden) pause(); });
 
   window.switchTab = function(tabId, evt) {
     var btns = document.querySelectorAll('.tab-btn');
@@ -1385,7 +1450,8 @@ void HeadAdjust(int A[], int k, int len) {
 
   // Initialization
   resizeCanvas();
-  reset();
+  updateSpeed();
+  refreshSample();
 
 } catch(e) {
   console.error('Sorting App Error:', e);

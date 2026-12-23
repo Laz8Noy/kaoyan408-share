@@ -33,7 +33,7 @@ MARKER = ".dist-manifest.json"
 
 # 顶层白名单：只有这些目录/文件会进产物
 INCLUDE_TOP = {
-    "index.html", "robots.txt", ".nojekyll",
+    "index.html", "robots.txt", ".nojekyll", "lessons",
     "02-院校数据", "03-川渝408", "04-终极版择校", "05-院校专档",
     "06-院校数据库", "08-推荐器网页", "10-录取分数统计",
     "11-408专业课交互课件", "12-408名词罗盘", "13-408交互实验室",
